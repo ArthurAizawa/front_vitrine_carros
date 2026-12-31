@@ -1,5 +1,6 @@
 .card {
   height: 100%;
+  overflow: hidden;
   transition: transform 0.2s, box-shadow 0.2s;
 
   &:hover {
@@ -8,11 +9,18 @@
   }
 
   &__image {
-    height: 160px;
     display: flex;
     align-items: center;
     justify-content: center;
+    aspect-ratio: 16 / 9;
     background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   }
 
   &__initial {
@@ -26,6 +34,12 @@
     font-size: 1.4rem;
     font-weight: 700;
     color: #16a34a;
+  }
+
+  &__anunciante {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #6b7280;
   }
 }
 

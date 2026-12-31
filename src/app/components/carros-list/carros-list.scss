@@ -1,4 +1,49 @@
-table{
-    width: 500px;
-    border: 1px solid black;
+.vitrine {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+
+    &__topo {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+
+        h2 {
+            margin: 0;
+            font-size: 1.6rem;
+        }
+    }
+}
+
+.busca {
+    min-width: 280px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .busca {
+        width: 100%;
+    }
+}
+
+.msg {
+    padding: 3rem 0;
+    text-align: center;
+    color: #6b7280;
+
+    &--erro {
+        color: #dc2626;
+    }
 }

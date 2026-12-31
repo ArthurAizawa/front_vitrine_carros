@@ -49,7 +49,7 @@ export class AuthService {
     }
 
     tokenAtual(): string | null{
-        const token = this.tokenAtual()
+        const token = this._token()
         if(token && tokenExpirado(token)){
             this.limparSessao()
             return null

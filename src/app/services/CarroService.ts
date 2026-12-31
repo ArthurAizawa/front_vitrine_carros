@@ -1,30 +1,38 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Carros } from '../models/carros';
+import { API_URL } from '../api';
+import { CarroRequest, Carros } from '../models/carros';
+import { Pagina } from '../models/pagina';
 
 @Injectable({ providedIn: 'root' })
 export class CarrosService {
-    private http = inject(HttpClient)
-    private apiUrl = 'http://localhost:8080/carros'
+  private http = inject(HttpClient);
+  private url = `${API_URL}/carros`;
 
-    listar(): Observable<Carros[]> {
-        return this.http.get<Carros[]>(this.apiUrl);
-    }
+  listar(pagina = 0, tamanho = 12): Observable<Pagina<Carros>> {
+    const params = new HttpParams().set('page', pagina).set('size', tamanho);
+    return this.http.get<Pagina<Carros>>(this.url, { params });
+  }
 
-    buscarPorId(id: number): Observable<Carros> {
-        return this.http.get<Carros>(`${this.apiUrl}/${id}`)
-    }
+  meusCarros(pagina = 0, tamanho = 12): Observable<Pagina<Carros>> {
+    const params = new HttpParams().set('page', pagina).set('size', tamanho);
+    return this.http.get<Pagina<Carros>>(`${API_URL}/usuarios/me/carros`, { params });
+  }
 
-    cadastrar(carro: Omit<Carros, 'id'>): Observable<Carros> {
-        return this.http.post<Carros>(this.apiUrl, carro);
-    }
+  buscarPorId(id: number): Observable<Carros> {
+    return this.http.get<Carros>(`${this.url}/${id}`);
+  }
 
-    atualizar(id: number, carro: Omit<Carros, 'id'>): Observable<Carros> {
-        return this.http.put<Carros>(`${this.apiUrl}/${id}`, carro);
-    }
+  cadastrar(carro: CarroRequest): Observable<Carros> {
+    return this.http.post<Carros>(this.url, carro);
+  }
 
-    excluir(id:number) : Observable<void> {
-        return this.http.delete<void>(`${this.apiUrl}/${id}`);
-    }
+  atualizar(id: number, carro: CarroRequest): Observable<Carros> {
+    return this.http.put<Carros>(`${this.url}/${id}`, carro);
+  }
+
+  excluir(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.url}/${id}`);
+  }
 }

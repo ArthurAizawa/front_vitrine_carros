@@ -1,8 +1,8 @@
-import { Component, input } from '@angular/core';
-import { Carros } from '../../models/carros';
 import { CurrencyPipe } from '@angular/common';
-import { MatCardModule } from '@angular/material/card';
+import { Component, input, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { Carros } from '../../models/carros';
 
 @Component({
   imports: [CurrencyPipe, MatCardModule, MatButtonModule],
@@ -12,4 +12,5 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class CarroCard {
   carro = input.required<Carros>();
+  imagemFalhou = signal(false);
 }
